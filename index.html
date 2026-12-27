@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0A0C">
 <title>묵상의 여정 — 한세교회</title>
+<meta name="claude:search" content="아침, 낮, 저녁으로 말씀을 묵상하는 교회 앱 화면. 해가 뜨고 하늘빛이 바뀌는 묵상 화면과, 시계를 눌러 기도 시간을 1분에 1만원으로 적립하는 기도통장, 읽은 성경 절 수를 적는 말씀통장이 있다. 어두운 바탕에 금색 글씨. 큐티 앱, 기도 타이머, 성경 통독표, devotional app, prayer timer, Bible reading tracker.">
 
 <!-- 아이폰 홈 화면 추가용 -->
 <link rel="manifest" href="manifest.json">
@@ -1657,7 +1658,8 @@ async function loadMonth(ym){
   netDown = false;
   // ① 서버에서 (캐시 우회로 항상 최신)
   try {
-    const res = await fetch(`data/${ym}.json?v=${Date.now()}`, { cache: 'no-store' });
+    let res = await fetch(`data/${ym}.json?v=${Date.now()}`, { cache: 'no-store' }).catch(()=> null);
+    if (!res || !res.ok) res = await fetch(`data/${ym}.json`, { cache: 'no-store' });
     if (res.ok) {
       const arr = await res.json();
       if (Array.isArray(arr) && arr.length) {
@@ -2387,7 +2389,7 @@ function buildPray(){
         : `<div class="tp-f"><button class="bk-link go" data-edit="${t.id}">${t.s === 'rest' ? '다시 꺼내기' : isDone(t) ? '고치거나 더 적기' : '응답이나 하신 일 적기'}</button></div>`}
       </div>`).join('') + (list.length < G[grp].length ? `<button class="bk-btn plain" data-grpall style="width:100%;margin-top:16px">${G[grp].length - list.length}개 더 보기</button>` : '')
       : `<div class="bk-none">${grp === 'done' ? '응답을 적으면 날짜와 함께 여기에 모입니다.' : cur ? '아직 맡긴 기도 제목이 없습니다.' : '이 해에 맡긴 기도 제목이 없습니다.'}</div>`}
-    ${notes.length ? `<details class="bk-guide"><summary>${bookYear}년에 하나님이 하신 일, ${notes.length}줄</summary>` + notes.map(n=>`<div class="bk-row"><span>${fmtDay(n.d)} · ${esc(n.q)}</span><p>${esc(n.t)}</p></div>`).join('')
+    ${notes.length ? `<details class="bk-guide"><summary>${bookYear}년에 하나님이 하신 일 모아 보기 (${notes.length})</summary>` + notes.map(n=>`<div class="bk-row"><span>${fmtDay(n.d)} · ${esc(n.q)}</span><p>${esc(n.t)}</p></div>`).join('')
 + '</details>' : ''}
     ${guideHtml()}
     <p class="bk-back">그는 모든 성도의 기도에 향을 더해서 보좌 앞 금제단에 드리려고 많은 향을 받았습니다. 그래서 향의 연기가 성도들의 기도와 함께 천사의 손으로부터 하나님 앞으로 올라갔습니다.<span>요한계시록 8장 3~4절</span></p>
@@ -2851,6 +2853,19 @@ function buildExportPayload(){
     data: collectAppData()
   };
 }
+async function saveFile(name, blob){
+  if (window.claude && window.claude.use) {
+    const d = await window.claude.use('downloads');
+    if (!d) { toast('여기서는 파일을 저장할 수 없습니다.'); return false; }
+    try { await d.save({ filename: name, data: blob }); return true; }
+    catch(e){ if (e.code !== 'declined') toast('파일을 저장하지 못했습니다. 잠시 뒤에 다시 해 주세요.'); return false; }
+  }
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=> URL.revokeObjectURL(url), 4000);
+  return true;
+}
 async function doExport(){
   const payload = buildExportPayload();
   const entryCount = Object.keys(payload.data).length;
@@ -2865,11 +2880,7 @@ async function doExport(){
       catch(e){ if (e.name === 'AbortError') return; /* 공유가 막히면 내려받기로 */ }
     }
   }
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  URL.revokeObjectURL(url);
+  if (!await saveFile(name, blob)) return;
   saved();
   toast('기록을 파일로 저장했습니다.');
 }
@@ -3175,11 +3186,7 @@ async function shareVerseCard(){
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], title: '오늘의 한 구절' }); return; } catch(e){ /* 취소 → 저장으로 */ }
     }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = `말씀카드_${selectedDate}.png`;
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
+    if (!await saveFile(`말씀카드_${selectedDate}.png`, blob)) return;
     toast('말씀 카드를 저장했습니다.');
   }, 'image/png');
 }
