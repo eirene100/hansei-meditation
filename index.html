@@ -898,6 +898,46 @@ body[data-session=midday] .dn-dots i:not(.done) { border-color: #B4BDC9; }
 .led tr[data-delpray]:active, .led tr[data-delread]:active { background: color-mix(in srgb, var(--pen) 9%, transparent); }
 @media (max-width: 359px){ .ch { padding: 16px 14px 4px; } .ch-a b { font-size: 1.6rem; } .ch-top { gap: 0 8px; } .views button.on::after { left: 6%; right: 6%; } .pb-page, .pb-top { padding-left: 16px; padding-right: 16px; } .pb-band { padding: 13px 16px; } .led { width: calc(100% + 32px); margin: 0 -16px; font-size: .82rem; } .led th:last-child, .led td:last-child { padding-right: 12px; } .led th:first-child, .led td:first-child { padding-left: 10px; } }
 
+/* ════ 통장 개설: 두 권을 겹쳐 놓고, 표지에 이름을 적고, 열면 첫 줄에 교회 도장이 찍힌다 ════ */
+.op { --paper: #F0E9DB; --pen: #26234A; --pen-2: #655F72; --navy: #2B2854; --pine: #24473B; --foil: #F0D79A; padding-top: 4px; }
+.op-stage { position: relative; height: 272px; perspective: 1100px; perspective-origin: 50% 0; margin: 0 2px; }
+.op-back, .op-cover { background: linear-gradient(176deg, color-mix(in srgb, var(--c) 84%, #fff), var(--c) 42%, color-mix(in srgb, var(--c) 88%, #000)); color: #F6EFE2; border-radius: 13px; }
+.op-back { --c: var(--pine); position: absolute; inset: 0 12px auto; height: 120px; display: flex; justify-content: space-between; padding: 11px 18px; font-family: var(--display); font-weight: 700; color: var(--foil); box-shadow: 0 18px 40px -26px #000; }
+.op-back b { font-size: 1.08rem; } .op-back span { font-size: 1.02rem; opacity: .8; }
+.op-cover { --c: var(--navy); position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; padding: 20px 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 7px 9px -7px rgba(0,0,0,.55); }
+.op-stage.leaf .op-back { --c: var(--navy); } .op-stage.leaf .op-cover { --c: var(--pine); }
+.op-book { position: absolute; inset: 48px 0 0; border-radius: 13px; box-shadow: 0 -12px 26px -14px rgba(0,0,0,.7), 0 34px 50px -30px #000; }
+.op-cover .pb-ros { right: -58px; top: 50%; width: 296px; height: 296px; margin-top: -148px; opacity: .62; -webkit-mask: linear-gradient(270deg, #000 48%, transparent 86%); mask: linear-gradient(270deg, #000 48%, transparent 86%); }
+.op-cover .pb-ros path { stroke: #D9B765; stroke-width: .36; }
+.op-cover em { position: absolute; right: 90px; top: 50%; width: 0; display: flex; justify-content: center; transform: translateY(-50%); font-family: var(--display); font-style: normal; font-weight: 700; font-size: 1.36rem; color: var(--foil); }
+.op-ch { font-size: .84rem; color: #E6DCC9; } .op-cover h2 { margin: 26px 0 2px; font-family: var(--display); font-weight: 700; font-size: 2.2rem; line-height: 1.25; letter-spacing: -.01em; color: var(--foil); }
+.op-word { min-height: 1.5em; font-family: var(--display); font-size: .98rem; color: #E6DCC9; }
+.op-cover label { position: absolute; left: 22px; bottom: 14px; font-size: .92rem; white-space: nowrap; }
+.op-cover input { width: 6.6em; margin: 0 4px 0 6px; padding: 6px 2px 5px; border: 0; border-bottom: 1px solid rgba(240,215,154,.62); border-radius: 0; background: none; color: #FFF8EA; font-family: var(--display); font-weight: 700; font-size: 18px; text-align: center; }
+.op-cover input::placeholder { color: rgba(246,239,226,.6); font-weight: 400; } .op-cover input:focus { outline: none; border-bottom-color: var(--foil); box-shadow: 0 1px 0 var(--foil); }
+.op-page { position: absolute; inset: 0; border-radius: 13px; padding: 24px 22px; background: linear-gradient(180deg, #D9CFBA 0, var(--paper) 16px); color: var(--pen); }
+.op-page p { font-family: var(--display); font-weight: 700; font-size: 1.24rem; margin-bottom: 16px; }
+.op-page div { display: grid; grid-template-columns: 46px 1fr auto; padding: 11px 0; border-top: 1px solid #DBD1BD; font-size: .92rem; font-variant-numeric: tabular-nums; } .op-page div:last-of-type { border-bottom: 1px solid #DBD1BD; } .op-page span:first-child { color: var(--pen-2); } .op-page span:last-child { font-weight: 700; }
+/* 교회 도장 */
+.seal { display: grid; place-content: center; width: 46px; height: 46px; border-radius: 6px 7px 5px 8px; background: #A63A2B; color: #F7EEDF; box-shadow: inset 0 0 0 2px #A63A2B, inset 0 0 0 3px rgba(247,238,223,.82); font-family: var(--display); font-style: normal; font-size: .92rem; line-height: 1.12; text-align: center; transform: rotate(-4deg); opacity: .92; mix-blend-mode: multiply; }
+.seal b { font-weight: 700; letter-spacing: .04em; margin-right: -.04em; }
+.op-page .seal { position: absolute; right: 22px; bottom: 11px; width: 54px; height: 54px; font-size: 1.06rem; opacity: 0; }
+.pb-top > .seal { position: absolute; right: 18px; top: 14px; opacity: 1; mix-blend-mode: normal; background: #AB4434; box-shadow: inset 0 0 0 2px #AB4434, inset 0 0 0 3px rgba(247,238,223,.82), 0 0 0 5px var(--paper); }
+.op-say { margin: 28px 0 20px; } .op-say h1 { font-family: var(--display); font-weight: 700; font-size: 1.72rem; line-height: 1.35; color: var(--ink); margin-bottom: 8px; }
+.op-say p { font-size: .96rem; line-height: 1.75; color: var(--ink-2); word-break: keep-all; text-wrap: pretty; }
+#viewOpen .bk-btn { width: 100%; min-height: 56px; border: 1px solid var(--gold); border-radius: 14px; background: var(--gold); color: var(--bg); font-size: 1rem; }
+.op-note { margin-top: 14px; font-size: .84rem; line-height: 1.75; color: var(--ink-2); text-align: center; word-break: keep-all; }
+.op.go .op-cover { animation: opLift .95s cubic-bezier(.5,.05,.4,1) forwards; pointer-events: none; }
+.op.go .seal { animation: opSeal .26s cubic-bezier(.5,0,.9,.5) 1s forwards; } .op.go .op-page { animation: opTap .22s ease-out 1.26s; }
+.op.go :is(.op-say p, .bk-btn, .op-note) { opacity: 0; pointer-events: none; transition: opacity .35s; }
+@keyframes opLift { 0% { transform: rotateX(0); } 72% { opacity: 1; } 100% { transform: rotateX(112deg); opacity: 0; } }
+@keyframes opSeal { from { opacity: 0; transform: rotate(-9deg) scale(1.7); } to { opacity: .92; transform: rotate(-4deg) scale(1); } }
+@keyframes opTap { 40% { transform: translateY(2px) scale(.997); } }
+@media (prefers-reduced-motion: reduce){ .op.go .op-cover { animation: none; opacity: 0; } .op.go .seal { animation: none; opacity: .92; } .op.go .op-page { animation: none; } }
+@media (max-width: 359px){ .op-cover { padding: 16px 16px; } .op-cover label { left: 16px; } .op-cover h2 { font-size: 1.9rem; margin-top: 24px; } .op-cover .pb-ros { right: -84px; } .op-cover em { right: 64px; font-size: 1.16rem; } }
+/* 기도를 마친 뒤 저녁 묵상으로 */
+#viewPray .dial-back { width: 100%; max-width: 292px; margin: 0 auto; border-color: var(--gold); background: var(--gold); color: var(--bg); }
+
 *:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1078,6 +1118,9 @@ body[data-session=midday] .dn-dots i:not(.done) { border-color: #B4BDC9; }
     <div id="panePray"></div>
   </main>
 
+  <!-- 통장 개설 -->
+  <main id="viewOpen" hidden></main>
+
   <!-- 말씀통장 -->
   <main id="viewBible" hidden><div id="paneBible"></div></main>
 </div>
@@ -1227,7 +1270,7 @@ body[data-session=midday] .dn-dots i:not(.done) { border-color: #B4BDC9; }
       <div class="acc-item" data-acc="books">
         <button class="acc-head"><span class="acc-ic">📖</span>기도통장과 말씀통장<span class="acc-ch">›</span></button>
         <div class="acc-body">
-          맨 위에서 <b>기도통장</b>과 <b>말씀통장</b>을 누르면 열립니다. 일 년 내내, 주일에도 쓸 수 있습니다.<br><br>
+          맨 위에서 <b>기도통장</b>과 <b>말씀통장</b>을 누르면 열립니다. 일 년 내내, 주일에도 쓸 수 있습니다. 새해에 처음 누르면 새 통장을 개설합니다. 지난해 통장은 통장 안에서 <b>‹</b>를 누르면 그대로 있습니다.<br><br>
           <b>기도통장</b> — 기도를 시작할 때 <b>시계</b>를 누르고, 마칠 때 다시 누르세요. 기도한 시간이 <b>1분에 1만원</b>으로 적립됩니다. 시계 밑에 기도 제목을 적어 두면 날마다 나옵니다. 제목 옆의 <b>응답 적기</b>를 누르면 응답된 날과 하나님이 하신 일을 적고, 그 제목은 <b>응답</b>으로 옮겨집니다.<br><br>
           <b>말씀통장</b> — 읽은 말씀을 <b>절 수</b>로 셉니다. 묵상의 여정 낮 화면에서 오늘 본문을 바로 적거나, 통장에서 읽은 장을 누르세요. 같은 절은 한 해에 한 번만 셉니다. 잘못 눌렀으면 한 번 더 누르세요.<br><br>
           <span data-church-note hidden><b>함께 채우기</b> — 기도통장 맨 위에서 켜면 올해 기도한 날짜와 시간이 이름 없이 교회 합계에 더해집니다. 누가 얼마나 기도했는지는 목사님도 알 수 없습니다. 다시 누르면 언제든 그만둘 수 있습니다.<br><br></span>
@@ -2065,6 +2108,7 @@ applyFont(localStorage.getItem('fontSize') || '2');
    ptopic_id       = { t:제목, c:맡긴 날, s:open|yes|led|rest, d:응답된 날, n:[{d:날짜, t:하나님이 하신 일}] }
    bread_연도_책.장 = 읽은 절 [{ a:첫 절, b:끝 절, t:적은 때, k:묵상 본문 날짜(있을 때) }]
    powner          = 예금주 이름
+   popen_연도      = 통장을 개설한 날 { d }
    ============================================================ */
 const OT_BOOKS = [["창세기",50],["출애굽기",40],["레위기",27],["민수기",36],["신명기",34],["여호수아",24],["사사기",21],["룻기",4],
   ["사무엘상",31],["사무엘하",24],["열왕기상",22],["열왕기하",25],["역대상",29],["역대하",36],["에스라",10],["느헤미야",13],["에스더",10],
@@ -2165,7 +2209,7 @@ function fmtDayY(k){ return (+k.slice(0,4) === thisYear() ? '' : k.slice(0,4) + 
 /* ── 기도 시간: 1분에 1만원 ── */
 function prayLog(k){ const v = readJson('ptime_' + k, []); return Array.isArray(v) ? v : (v ? [{ m:+v }] : []); }
 function minutesOn(k){ return prayLog(k).reduce((a,x)=>a + x.m, 0); }
-function fmtWon(m){ const e = Math.floor(m/10000), r = m%10000; return e ? `${e}억${r ? ' ' + r.toLocaleString() + '만' : ''}원` : `${m.toLocaleString()}만원`; }
+function fmtWon(m){ if (!m) return '0원'; const e = Math.floor(m/10000), r = m%10000; return e ? `${e}억${r ? ' ' + r.toLocaleString() + '만' : ''}원` : `${m.toLocaleString()}만원`; }
 function fmtClock(s){ let [h,n] = s.split(':').map(Number); return `${h<12?'오전':'오후'} ${h%12||12}:${String(n).padStart(2,'0')}`; }
 function fmtSpan(x){
   if (!x.s) return `${x.m}분`;
@@ -2353,7 +2397,7 @@ const ROSETTE = (()=>{
 })();
 function coverHtml(title, cap, big, sub, ring){
   return `<header class="pb-band"><b>${title}</b><label>예금주 <input data-owner maxlength="12" placeholder="이름" aria-label="예금주 이름" value="${esc(localStorage.getItem('powner')||'').replace(/"/g,'&quot;')}"> 님</label></header>
-    <div class="pb-page pb-top">${ring ? '' : ROSETTE}${yearNav()}<div class="pb-sum"><div><p class="cap">${cap}</p><p class="big">${big}</p></div>${ring || ''}</div>${sub}</div>`;
+    <div class="pb-page pb-top">${ring ? '' : ROSETTE + (openedOn(bookYear) ? SEAL : '')}${yearNav()}<div class="pb-sum"><div><p class="cap">${cap}</p><p class="big">${big}</p></div>${ring || ''}</div>${sub}</div>`;
 }
 /* 성경 전체에서 읽은 만큼 도는 고리 */
 function ringHtml(n, t){
@@ -2364,6 +2408,13 @@ function ledgerHtml(heads, carry, rows, empty){
     ${carry ? `<tr class="carry"><td></td><td>지난달까지</td><td></td><td>${carry}</td></tr>` : ''}
     ${rows.map(r=>`<tr${r[4]||''}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('') || `<tr><td colspan="4" class="none">${empty}</td></tr>`}</tbody></table>`;
 }
+/* 개설한 달의 내역에 '통장 개설' 한 줄. rows의 여섯째 칸은 날짜 */
+function putOpening(rows, mm, pre, zero){
+  const od = openedOn(bookYear); if (!od.startsWith(mm)) return rows;
+  const i = rows.findIndex(r => r[5] >= od), at = i < 0 ? rows.length : i;
+  rows.splice(at, 0, [`${+od.slice(5,7)}/${+od.slice(8,10)}`, '통장 개설', '', at ? rows[at-1][3] : pre || zero]);
+  return rows;
+}
 function guideHtml(){
   return `<details class="bk-guide"><summary>기도통장이란?</summary>
     <p><b>하나님께 올려드리는 기도는 헌금보다 더 큰 것입니다. 깨알같은 기도라도 꾸준히 해나가는 건강한 영적체질을 만듭시다.</b></p>
@@ -2371,7 +2422,7 @@ function guideHtml(){
     <h4>어떻게 적립하나요?</h4><p>기도하는 매 1분마다 기도헌금 1만원이 예금됩니다. 예를 들어, 하루 1시간 기도하면 60분 즉 60만원이 예금되는 것입니다. 하루 한 시간 기도하는 믿음은 하나님께 60만원을 헌금하는 것보다 더 큰 것입니다.</p>
     <h4>언제까지 사용하나요?</h4><p>1월 1일부터 12월 31일까지 일 년 동안 적립하시고, 하나님께 기도통장을 올려드립니다.</p>
     <h4>기도는 언제 어떻게 하면 되나요?</h4><p>기도하는 시간과 장소의 제한은 없습니다. 그러나 교회나 집에 기도처소를 만들어 기도하면 더욱 좋습니다.</p>
-    <p class="v">한나가 주님 앞에서 계속 기도를 드리고 있는 동안에, 엘리는 한나의 입술을 지켜보고 있었다. (사무엘상 1장 12절)</p></details>`;
+    <p class="v">그가 여호와 앞에 오래 기도하는 동안에 엘리가 그의 입을 주목한즉 (한나의 기도, 사무엘상 1장 12절, 개역한글)</p></details>`;
 }
 function saveNote(){
   const last = localStorage.getItem('lastExport');
@@ -2397,7 +2448,8 @@ function buildPray(){
   const pre = mon.slice(0, ledMonth).reduce((a,b)=>a+b, 0), mm = y + '-' + String(ledMonth+1).padStart(2,'0');
   let run = pre; const rows = [];
   keysWith('ptime_' + mm).sort().forEach(k => prayLog(k.slice(6)).forEach((x,i) => { run += x.m;
-    rows.push([`${+k.slice(11,13)}/${+k.slice(14,16)}`, fmtSpan(x), fmtWon(x.m), fmtWon(run), ` data-delpray="${k.slice(6)}|${i}" tabindex="0" role="button"`]); }));
+    rows.push([`${+k.slice(11,13)}/${+k.slice(14,16)}`, fmtSpan(x), fmtWon(x.m), fmtWon(run), ` data-delpray="${k.slice(6)}|${i}" tabindex="0" role="button"`, k.slice(6)]); }));
+  const some = rows.length; putOpening(rows, mm, pre ? fmtWon(pre) : '', '0원');
 
   renderToday(); renderChurch(); syncChurch();
   $id('panePray').innerHTML = `<section class="pb" aria-label="기도통장">
@@ -2406,7 +2458,7 @@ function buildPray(){
     <div class="pb-page">
     ${monthsHtml(mon, fmtWon, 300)}
     ${ledgerHtml(['날짜','기도시간(분)','적립기도','총적립기도'], pre ? fmtWon(pre) : '', rows, `${ledMonth+1}월에 적립한 기도가 없습니다.`)}
-    ${rows.length ? '<p class="pb-tip">잘못 적은 줄은 누르면 지울 수 있습니다.</p>' : ''}
+    ${some ? '<p class="pb-tip">잘못 적은 줄은 누르면 지울 수 있습니다.</p>' : ''}
     </div></section>
     ${cur ? handHtml() : ''}
     <h3 class="gap" id="topicsHead">맡긴 기도 제목</h3>
@@ -2428,7 +2480,7 @@ function buildPray(){
     ${notes.length ? `<details class="bk-guide"><summary>${bookYear}년에 하나님이 하신 일 모아 보기 (${notes.length})</summary>` + notes.map(n=>`<div class="bk-row"><span>${fmtDay(n.d)} · ${esc(n.q)}</span><p>${esc(n.t)}</p></div>`).join('')
 + '</details>' : ''}
     ${guideHtml()}
-    <p class="bk-back">그는 모든 성도의 기도에 향을 더해서 보좌 앞 금제단에 드리려고 많은 향을 받았습니다. 그래서 향의 연기가 성도들의 기도와 함께 천사의 손으로부터 하나님 앞으로 올라갔습니다.<span>요한계시록 8장 3~4절</span></p>
+    <p class="bk-back">또 다른 천사가 와서 제단 곁에 서서 금 향로를 가지고 많은 향을 받았으니 이는 모든 성도의 기도들과 합하여 보좌 앞 금단에 드리고자 함이라 향연이 성도의 기도와 함께 천사의 손으로부터 하나님 앞으로 올라가는지라<span>요한계시록 8장 3~4절, 개역한글</span></p>
     ${saveNote()}`;
 }
 function buildBible(){
@@ -2457,7 +2509,8 @@ function buildBible(){
   readLines = lines.filter(l => l.d.startsWith(mm));
   const rows = readLines.map((l, i) => { run += l.n;
     l.name = l.whole ? `${l.b} ${l.c1}${l.c2>l.c1 ? '~' + l.c2 : ''}${chWord(l.b)}` : `${l.b} ${l.c1}:${l.a}${l.e>l.a ? '-' + l.e : ''}`;
-    return [`${+l.d.slice(5,7)}/${+l.d.slice(8,10)}`, l.name, l.n.toLocaleString() + '절', run.toLocaleString() + '절', ` data-delread="${i}" tabindex="0" role="button"`]; });
+    return [`${+l.d.slice(5,7)}/${+l.d.slice(8,10)}`, l.name, l.n.toLocaleString() + '절', run.toLocaleString() + '절', ` data-delread="${i}" tabindex="0" role="button"`, l.d]; });
+  putOpening(rows, mm, before ? before.toLocaleString() + '절' : '', '0절');
 
   let next = '';
   const last = lastRead();
@@ -2500,6 +2553,65 @@ function refreshBooks(){
   buildBooks();
 }
 
+/* ── 통장 개설: 해마다 처음 통장을 열 때 한 번. popen_연도 = { d: 개설한 날 }
+   OPEN_FROM     이 해부터 개설 화면이 나온다
+   YEAR_WORD     그 해의 교회 목표. 표지에 적힌다. 없는 해는 비워 둔다
+   주소 뒤에 #open을 붙이면 언제든 미리 볼 수 있다. 미리 볼 때는 아무것도 저장하지 않는다 ── */
+const OPEN_FROM = 2027;
+const YEAR_WORD = { 2027: '함께하시는 하나님' };
+let openPreview = false, opTimer = null;
+function openedOn(y){ const o = readJson('popen_' + y, null); return o && o.d || ''; }
+function needOpen(){ return openPreview || (thisYear() >= OPEN_FROM && !openedOn(thisYear()) && !readJson('ptimer', null)); }
+/* 낮 묵상에서 먼저 적립한 분은 그날이 개설한 날이다 */
+function firstDay(y){
+  const a = keysWith('ptime_' + y).map(k => k.slice(6));
+  keysWith(`bread_${y}_`).forEach(k => readLog(k.slice(11), y).forEach(r => a.push(r.t.slice(0,10))));
+  return a.concat(todayKey()).sort()[0];
+}
+const SEAL = '<i class="seal" aria-hidden="true"><b>한세</b><b>교회</b></i>';
+function renderOpening(){
+  const y = openPreview ? Math.max(OPEN_FROM, thisYear()) : thisYear(), d = openPreview ? y + '-01-01' : firstDay(y);
+  const bible = view === 'bible', names = bible ? ['말씀통장','기도통장'] : ['기도통장','말씀통장'], md = `${+d.slice(5,7)}/${+d.slice(8,10)}`;
+  const old = [...keysWith('ptime_'), ...keysWith('bread_')].map(k => +k.slice(6,10)).filter(v => v < y), last = old.length ? Math.max(...old) : 0;
+  $id('viewOpen').innerHTML = `<form class="op" data-openform data-yr="${y}" data-day0="${d}" autocomplete="off">
+    <div class="op-stage${bible ? ' leaf' : ''}">
+      <div class="op-back"><b>${names[1]}</b><span>${y}</span></div>
+      <div class="op-book">
+        <div class="op-page" aria-hidden="true"><p><b id="opWho"></b>${y}년</p>
+          <div><span>${md}</span><span>기도통장 개설</span><span>0원</span></div>
+          <div><span>${md}</span><span>말씀통장 개설</span><span>0절</span></div>${SEAL}</div>
+        <div class="op-cover">${ROSETTE}<em>${y}</em>
+          <p class="op-ch">한세교회</p><h2>${names[0]}</h2><p class="op-word">${YEAR_WORD[y] || ''}</p>
+          <label>예금주 <input name="n" maxlength="12" placeholder="이름" aria-label="예금주 이름" enterkeyhint="done"> 님</label></div>
+      </div>
+    </div>
+    <div class="op-say" aria-live="polite"><h1>${y}년 통장을 엽니다</h1>
+      <p>표지에 이름을 적어 주세요.<br>올해 드리는 기도와 읽은 말씀을 12월 31일까지 적립하여 하나님께 올려드립니다.</p></div>
+    <button class="bk-btn">통장 개설하기</button>
+    <p class="op-note">이름은 이 기기에만 저장됩니다. 비워 두고 여셔도 됩니다.${last ? `<br>${last}년 통장은 그대로 남아 있습니다.` : ''}</p></form>`;
+  $id('viewOpen').querySelector('input').value = localStorage.getItem('powner') || '';
+}
+function openBooks(f){
+  if (f.classList.contains('go')) return;
+  const n = f.elements.n.value.trim(), real = !openPreview;
+  if (real) { if (n) localStorage.setItem('powner', n); localStorage.setItem('popen_' + f.dataset.yr, JSON.stringify({ d: f.dataset.day0 })); keepStorage(); }
+  if (document.activeElement) document.activeElement.blur();
+  f.querySelector('#opWho').textContent = n ? n + ' 님의 ' : '';
+  f.querySelector('h1').textContent = '통장이 열렸습니다';
+  f.classList.add('go');
+  window.scrollTo({ top:0, behavior:'instant' });
+  if (navigator.vibrate) setTimeout(()=>{ try { navigator.vibrate(14); } catch(e){} }, 1000);
+  opTimer = setTimeout(endOpening, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1500 : 2900);
+}
+function endOpening(){
+  clearTimeout(opTimer); opTimer = null;
+  if ($id('viewOpen').hidden) return;
+  const pre = openPreview; openPreview = false; showView(view);
+  if (pre) toast('미리 본 화면이라 저장하지 않았습니다.');
+}
+document.addEventListener('submit', e=>{ if (e.target.matches('[data-openform]')) { e.preventDefault(); openBooks(e.target); } });
+document.addEventListener('click', e=>{ if (opTimer && e.target.closest('#viewOpen')) endOpening(); });
+
 /* ── 맨 위 세 화면: 묵상의 여정 · 기도통장 · 말씀통장 ── */
 let view = 'medi';
 function showView(v){
@@ -2507,14 +2619,17 @@ function showView(v){
   document.body.dataset.screen = v;
   document.querySelectorAll('#views button').forEach(b=>{ const on = b.dataset.view === v; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   const now = new Date(); $id('brandName').textContent = v === 'medi' ? '묵상의 여정' : `${now.getMonth()+1}월 ${now.getDate()}일 ${DOW[now.getDay()]}요일`;
-  $id('viewMedi').hidden = v !== 'medi'; $id('viewPray').hidden = v !== 'pray'; $id('viewBible').hidden = v !== 'bible';
-  try { history.replaceState(null, '', v === 'medi' ? location.pathname + location.search : '#' + v); } catch(e){}
+  if (v === 'medi') openPreview = false;
+  const op = v !== 'medi' && needOpen();
+  $id('viewMedi').hidden = v !== 'medi'; $id('viewPray').hidden = v !== 'pray' || op; $id('viewBible').hidden = v !== 'bible' || op; $id('viewOpen').hidden = !op;
+  try { history.replaceState(null, '', v === 'medi' ? location.pathname + location.search : '#' + (openPreview ? 'open' : v)); } catch(e){}
   if (v === 'medi') { renderContent(); renderDateNav(); showSess(currentSession); return; }
-  document.body.setAttribute('data-session', v === 'pray' ? 'evening' : 'morning');
+  document.body.setAttribute('data-session', v === 'pray' && !op ? 'evening' : 'morning');
   bookYear = thisYear(); ledMonth = new Date().getMonth(); editing = ''; draft = ''; handOpen = false; grp = 'wait'; grpAll = false; todayAll = false;
   if (v === 'bible') { const l = lastRead(), n = l && splitCh(l.x)[0]; bbSide = NT_BOOKS.some(([b])=>b===n) ? 'nt' : 'ot'; bbOpen = ''; rf = null; }
   if (v === 'pray' && !readJson('ptimer', null)) dialIdle();
   buildBooks();
+  if (op) renderOpening();
   window.scrollTo({ top:0, behavior:'instant' });
 }
 
@@ -2579,11 +2694,15 @@ function renderToday(){
 
 /* ── 누르는 일 모으기 ── */
 document.addEventListener('click', async e=>{
-  const el = e.target.closest('[data-church],[data-view],[data-open],[data-dial],[data-dayp],[data-ans],[data-grp],[data-grpall],[data-todayall],[data-min],[data-mon],[data-delpray],[data-delread],[data-readsave],[data-passage],[data-topic],[data-y],[data-side],[data-book],[data-ch],[data-edit],[data-cancel],[data-st],[data-savenote],[data-delnote],[data-deltopic],[data-backup],[data-pt]');
+  const el = e.target.closest('[data-church],[data-view],[data-open],[data-back],[data-dial],[data-dayp],[data-ans],[data-grp],[data-grpall],[data-todayall],[data-min],[data-mon],[data-delpray],[data-delread],[data-readsave],[data-passage],[data-topic],[data-y],[data-side],[data-book],[data-ch],[data-edit],[data-cancel],[data-st],[data-savenote],[data-delnote],[data-deltopic],[data-backup],[data-pt]');
   if (!el) return;
   const d = el.dataset;
-  if (d.view) showView(d.view);
-  else if (d.open) showView(d.open);
+  if (d.view) { fromEve = false; showView(d.view); }
+  else if (d.open) {
+    fromEve = d.open === 'pray'; showView(d.open);
+    if (fromEve && !$id('viewPray').hidden && $id('dial').getBoundingClientRect().bottom > innerHeight - 12) $id('dial').scrollIntoView({ block:'center', behavior:'instant' });
+  }
+  else if (d.back) backToEvening(d.back);
   else if ('dial' in d) tapDial();
   else if (d.church) toggleChurch(d.church);
   else if (d.min) { const f = el.closest('form'); f.elements.m.value = d.min; wonLabel(f); }
@@ -2681,7 +2800,7 @@ document.addEventListener('toggle', e=>{ if (e.target.matches && e.target.matche
 
 /* ── 기도 시계: 한 번 누르면 시작, 다시 누르면 적립.
    시작한 시각으로 계산하므로 화면이 꺼지거나 다른 화면에 다녀와도 어긋나지 않는다. 고리는 10분에 한 바퀴 찬다 ── */
-let ptTick = null, ptLock = null, ptLastTap = 0;
+let ptTick = null, ptLock = null, ptLastTap = 0, fromEve = false;   // fromEve: 저녁의 '기도통장에서 기도하기'로 온 때
 
 /* 기도하는 동안 피어오르는 향연 (계 8:4). 10분에 걸쳐 조금씩 짙어진다 */
 let smokeRaf = 0, smokeFill = 0, smokeFade = 0;
@@ -2722,7 +2841,7 @@ function dialSet(state, big, small, fill, turn){
 }
 function dialIdle(){ clearInterval(ptTick); $id('dialCheck').innerHTML = ''; dialSet('idle', '기도 시작', '시계를 누르세요', 0); }
 function runTimer(){ $id('dialCheck').innerHTML = ''; keepAwake(); clearInterval(ptTick); ptTick = setInterval(tickTimer, 500); tickTimer(); }
-function resumeTimer(){ if (readJson('ptimer', null)) { showView('pray'); runTimer(); } else if (/^#(pray|bible)$/.test(location.hash)) showView(location.hash.slice(1)); }
+function resumeTimer(){ if (readJson('ptimer', null)) { showView('pray'); runTimer(); } else if (location.hash === '#open') { openPreview = true; showView('pray'); } else if (/^#(pray|bible)$/.test(location.hash)) showView(location.hash.slice(1)); }
 function tickTimer(){
   const p = readJson('ptimer', null);
   if (!p) { clearInterval(ptTick); return; }
@@ -2737,12 +2856,21 @@ function timerSave(p, m){
   dialSet('done', fmtWon(m), `${m}분 기도, 적립했습니다`, 1);
   bookYear = +p.k.slice(0,4); ledMonth = +p.k.slice(5,7) - 1;
   addPrayer(p.k, m, String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'));
+  /* 저녁 묵상에서 왔거나 저녁이면, 기도를 마치고 저녁의 기록으로 돌아가는 길 */
+  if (planByDate[p.k] && (p.e || periodNow(new Date().getHours()) === 'evening'))
+    $id('dialCheck').innerHTML = `<button class="bk-btn dial-back" data-back="${p.k}">${localStorage.getItem(memoKey('evening', p.k)) ? '저녁 묵상으로 돌아가기' : '저녁의 기록 쓰기'}</button>`;
+}
+async function backToEvening(k){
+  if (selectedDate !== k) await goDate(k, true);
+  currentSession = 'evening'; showView('medi');
+  const m = $id('memoEvening');
+  m.focus({ preventScroll:true }); m.closest('.memo').scrollIntoView({ block:'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
 }
 function tapDial(){
   if (Date.now() - ptLastTap < 700) return;      // 두 번 눌림 방지
   ptLastTap = Date.now();
   const p = readJson('ptimer', null);
-  if (!p) { localStorage.setItem('ptimer', JSON.stringify({ s: Date.now(), k: todayKey() })); runTimer(); return; }
+  if (!p) { localStorage.setItem('ptimer', JSON.stringify(Object.assign({ s: Date.now(), k: todayKey() }, fromEve ? { e:1 } : {}))); runTimer(); return; }
   if ($id('dial').dataset.state === 'check') return;
   const m = Math.floor((Date.now() - p.s) / 60000);
   if (m < 1) { endTimer(); dialIdle(); toast('1분이 되지 않아 적립하지 않았습니다.'); return; }
@@ -2988,7 +3116,7 @@ function askConfirm(title, msg, label){
 }
 
 /* ── 내보내기: 이 앱이 저장한 모든 기록을 하나의 JSON 파일로 ── */
-const APP_PREFIX_RE = /^(memo_|memot_|pray_|cele_|ptime_|pday_|ptopic_|bread_|powner$|pshare$|prank$)/;
+const APP_PREFIX_RE = /^(memo_|memot_|pray_|cele_|ptime_|pday_|ptopic_|bread_|powner$|pshare$|prank$|popen_)/;
 function collectAppData(){
   const data = {};
   for (let i=0; i<localStorage.length; i++){
@@ -3390,7 +3518,7 @@ setInterval(()=>{
     const wasViewingToday = selectedDate === lastToday;
     lastToday = tk;
     if (wasViewingToday) goDate(tk, false);
-    if (view === 'pray') renderToday();
+    if (view !== 'medi' && $id('viewOpen').hidden && needOpen()) showView(view); else if (view === 'pray') renderToday();
   }
   markNowPill();
 }, 60000);
