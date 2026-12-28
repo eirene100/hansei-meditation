@@ -861,25 +861,42 @@ body[data-session=midday] .dn-dots i:not(.done) { border-color: #B4BDC9; }
 .bb-ch div button { border-radius: 9px; background: rgba(255,255,255,.055); }
 .bb-ch div button.on { background: rgba(212,175,55,.2); color: #F0D27A; box-shadow: none; } .bb-ch .on small { color: rgba(240,210,122,.72); }
 .bb-ch div button.half { color: #F0D27A; box-shadow: none; background: linear-gradient(0deg, rgba(212,175,55,.2) var(--f), rgba(255,255,255,.055) var(--f)); } .bb-ch .half small { color: rgba(240,210,122,.72); }
-/* 우리 교회 기도통장: 시계 위 한 줄 */
-.ch { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: 0 16px; margin: 2px 0 18px; padding: 14px 0 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: opacity 1s var(--ease); word-break: keep-all; }
-.ch p { margin: 0; font-size: .84rem; line-height: 1.5; color: var(--ink-2); } .ch b { display: block; font-family: var(--display); font-size: 1.72rem; line-height: 1.25; color: #F0D27A; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ch-r { text-align: right; } .ch-r strong { color: var(--ink); font-weight: 700; }
-.ch-r button { font-family: var(--ui); font-size: .84rem; line-height: 1.3; cursor: pointer; } .ch-join { margin-top: 6px; min-height: 40px; padding: 0 16px; border: 1px solid var(--gold-20); border-radius: 12px; background: var(--gold-05); color: var(--gold); font-weight: 600; }
-.ch-on { margin: 0 -8px -10px 0; min-height: 40px; padding: 0 8px; border: 0; background: none; color: var(--gold); }
-.ch-goal { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; margin-top: 14px; } .ch-goal i { flex: 1; height: 5px; border-radius: 3px; background: linear-gradient(90deg, #E9C254 var(--f), rgba(255,255,255,.11) var(--f)); } .ch-goal span { font-size: .78rem; color: var(--ink-2); white-space: nowrap; }
-#viewPray:has(.dial[data-state=run]) :is(.ch, .rk) { opacity: .28; }
-.ch-r .ch-on { text-align: right; }
+/* 우리 교회 기도통장: 시계와 같은 밤빛 판 하나에 합계와 순위를 담는다. 금색은 합계 금액과 등불에만 쓴다 */
+.ch { position: relative; overflow: hidden; margin: 14px 0 20px; padding: 18px 18px 6px; border-radius: 18px; word-break: keep-all; transition: opacity 1s var(--ease);
+  background: radial-gradient(120% 90% at 100% 0, rgba(212,175,55,.13), transparent 60%), linear-gradient(180deg, #1A1733, #110F20); box-shadow: inset 0 0 0 1px rgba(243,235,225,.08), 0 26px 44px -34px #000; }
+.ch > * { position: relative; } .ch .pb-ros { position: absolute !important; right: -58px; top: -62px; width: 220px; height: 220px; opacity: .2; -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); mask: radial-gradient(circle, #000 30%, transparent 70%); } .ch .pb-ros path { stroke: #E9C254; stroke-width: .4; }
+.ch p { margin: 0; font-size: .84rem; line-height: 1.5; color: var(--ink-2); }
+.ch-top { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: end; gap: 0 14px; } .ch-a b { display: block; margin-top: 1px; font-family: var(--display); font-size: 2rem; line-height: 1.2; letter-spacing: -.01em; color: #F3D98A; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ch-r { text-align: right; padding-bottom: 4px; } .ch-r p { font-size: .8rem; } .ch-r strong { color: var(--ink); font-weight: 700; }
+/* 오늘 기도한 사람 수만큼 켜지는 등불 */
+.lamps { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin: 0 2px 7px 0; } .lamps i { width: 6px; height: 6px; border-radius: 50%; background: #FFE9AE; box-shadow: 0 0 7px 1.5px rgba(240,196,90,.6); } .lamps .off { background: none; box-shadow: inset 0 0 0 1px rgba(243,235,225,.4); }
+.ch-goal { display: flex; align-items: center; gap: 12px; margin-top: 12px; } .ch-goal i { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #E9C254 var(--f), rgba(243,235,225,.13) var(--f)); } .ch-goal span { font-size: .78rem; color: var(--ink-2); white-space: nowrap; }
+.ch-foot { display: flex; gap: 8px; margin-top: 8px; min-height: 42px; align-items: center; justify-content: space-between; }
+.ch button { font-family: var(--ui); font-size: .84rem; line-height: 1.3; cursor: pointer; } .ch-join { flex: 1; min-height: 42px; margin: 4px 0 10px; padding: 0 14px; border: 1px solid rgba(233,194,84,.34); border-radius: 12px; background: rgba(233,194,84,.08); color: #F0D27A; font-weight: 600; white-space: nowrap; }
+.ch .ch-on { min-height: 42px; padding: 0; border: 0; background: none; font-size: .8rem; color: #A9A3B8; }
+.ch.wait { min-height: 128px; } .ch.wait b { font-size: 1rem; line-height: 2.2; font-weight: 400; color: var(--muted); }
+#viewPray:has(.dial[data-state=run]) .ch { opacity: .28; }
 /* 이번 달 순위 (테스트 2) */
-.rk { margin: -10px 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); transition: opacity 1s var(--ease); word-break: keep-all; }
-.rk-h { display: flex; align-items: center; justify-content: space-between; min-height: 40px; } .rk h3 { margin: 0; font-family: var(--display); font-size: 1.05rem; } .rk-h .ch-on { margin: 0 -8px 0 0; font-family: var(--ui); font-size: .84rem; cursor: pointer; }
+.rk { margin-top: 16px; } .rk h3 { margin: 0 0 2px; font-family: var(--ui); font-size: .84rem; font-weight: 500; color: var(--ink-2); } .rk h3 small { margin-left: 8px; font-size: .78rem; font-weight: 400; color: #A9A3B8; }
+.rk h3 .ch-on { float: right; margin: -11px 0 -8px; padding: 0 2px 0 14px; }
+.ch > .rk:last-child { padding-bottom: 14px; }
 .rk ol { list-style: none; margin: 0; padding: 0; }
-.rk li { display: grid; grid-template-columns: 22px minmax(0,1fr) auto; gap: 0 8px; align-items: baseline; padding: 7px 0; } .rk li + li { border-top: 1px solid var(--line); }
-.rk li i { font-family: var(--display); font-style: normal; font-weight: 700; font-size: 1.1rem; color: var(--gold); } .rk li span { font-size: .96rem; color: var(--ink); } .rk li b { font-family: var(--display); font-weight: 400; font-size: 1rem; color: #F0D27A; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.rk li.me span { color: var(--gold); font-weight: 600; }
-.rk p { margin: 10px 0 0; font-size: .84rem; line-height: 1.6; color: var(--ink-2); } .rk-me b { color: var(--ink); }
-.rk-f > div { display: flex; gap: 8px; margin-top: 4px; } .rk-f input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: rgba(0,0,0,.28); color: var(--ink); font-family: var(--ui); font-size: 16px; } .rk-f input:focus { border-color: var(--gold); outline: none; } .rk-f .ch-join { margin: 0; min-height: 48px; border-radius: 14px; font-family: var(--ui); font-size: .92rem; cursor: pointer; }
-@media (max-width: 359px){ .ch b { font-size: 1.45rem; } .ch { gap: 0 10px; } .views button.on::after { left: 6%; right: 6%; } .pb-page, .pb-top { padding-left: 16px; padding-right: 16px; } .pb-band { padding: 13px 16px; } .led { width: calc(100% + 32px); margin: 0 -16px; font-size: .82rem; } .led th:last-child, .led td:last-child { padding-right: 12px; } .led th:first-child, .led td:first-child { padding-left: 10px; } }
+.rk li { display: grid; grid-template-columns: 20px minmax(0,1fr) auto; gap: 0 6px; align-items: baseline; padding: 6px 0 7px; background: linear-gradient(90deg, rgba(233,194,84,.5) var(--f), rgba(243,235,225,.09) var(--f)) 0 100% / 100% 1px no-repeat; }
+.rk li:first-child { background-image: linear-gradient(90deg, #E9C254, #E9C254); }
+.rk li i { font-family: var(--display); font-style: normal; font-weight: 700; font-size: 1rem; color: #A9A3B8; } .rk li:first-child i { color: #F0D27A; } .rk li span { font-size: .94rem; color: var(--ink); } .rk li b { font-family: var(--display); font-weight: 400; font-size: .96rem; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rk li.me span { font-weight: 700; } .rk li small { margin-left: 8px; font-size: .76rem; font-weight: 400; color: #D9BE76; }
+.rk-0 { padding: 6px 0 4px; }
+.rk-f { margin: 8px 0 10px; } .rk-f > div { display: flex; gap: 8px; } .rk-f input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid rgba(243,235,225,.2); border-radius: 12px; background: rgba(0,0,0,.3); color: var(--ink); font-family: var(--ui); font-size: 16px; } .rk-f input:focus { border-color: var(--gold); outline: none; } .rk-f .ch-join { flex: 0 0 auto; margin: 0; min-height: 48px; padding: 0 18px; font-size: .92rem; } .rk-f p { margin: 10px 0 14px; font-size: .8rem; line-height: 1.6; }
+
+/* 두 통장의 빛깔: 같은 상아색 종이. 기도는 시계의 밤빛, 말씀은 솔잎빛 표지. 접힌 자리와 머리띠 밑선은 앱의 금빛 */
+.pb { --paper: #F0E9DB; --pen: #26234A; --pen-2: #655F72; --band: #2B2854; --band-2: #B5ADC2; --rule: #DBD1BD; --brass: #B2924A; box-shadow: 0 34px 60px -34px #000; }
+.pb.leaf { --paper: #F0E9DB; --pen: #1D3A30; --pen-2: #5D6759; --band: #24473B; --band-2: #A7B79F; --rule: #D9D2BC; --faint: #DBD5C1; }
+.pb-band { color: #F6EFE2; box-shadow: inset 0 -1.5px 0 #C9A650; background: linear-gradient(180deg, color-mix(in srgb, var(--band) 88%, #fff), var(--band)); } .pb-band > b { color: #F0D79A; font-weight: 700; }
+.pb-band input { color: #F6EFE2; border-bottom-color: rgba(240,215,154,.5); } .pb-band input::placeholder { color: rgba(246,239,226,.66); }
+.pb-ros path { stroke: var(--brass, #B2924A); } .pb-top > .pb-ros { opacity: .6; } .ring .pb-ros { opacity: .55; }
+.pb-fold { height: 11px; background: linear-gradient(180deg, #B4965180 0, #D9C389 16%, #E8D8A8 42%, #A48645 49%, #CDB377 55%, #DDC88F 74%, #BFA25D 100%), #C9AD69; box-shadow: 0 -7px 9px -7px rgba(60,46,20,.3), 0 8px 10px -7px rgba(60,46,20,.34); }
+.led tr[data-delpray]:active, .led tr[data-delread]:active { background: color-mix(in srgb, var(--pen) 9%, transparent); }
+@media (max-width: 359px){ .ch { padding: 16px 14px 4px; } .ch-a b { font-size: 1.6rem; } .ch-top { gap: 0 8px; } .views button.on::after { left: 6%; right: 6%; } .pb-page, .pb-top { padding-left: 16px; padding-right: 16px; } .pb-band { padding: 13px 16px; } .led { width: calc(100% + 32px); margin: 0 -16px; font-size: .82rem; } .led th:last-child, .led td:last-child { padding-right: 12px; } .led th:first-child, .led td:first-child { padding-left: 10px; } }
 
 *:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce){
@@ -2206,7 +2223,7 @@ function renderDayBooks(){
   if (!c) return;
   const rs = refRanges(c.ref), cnt = rs.reduce((a,r)=>a + r.b - r.a + 1, 0), on = rs.length && rs.every(r => !missing(r.x, r.a, r.b).length);
   $id('mdBook').innerHTML = (rs.length && !future)
-    ? `<button class="bk-btn${on ? ' on' : ' plain'}" data-passage="${k}">${cnt}절 ${on ? '읽음 ✓' : '읽었습니다'}</button>` : '';
+    ? `<button class="bk-btn${on ? ' on' : ' plain'}" data-passage="${k}">${on ? '말씀통장에 적립했습니다 ✓' : `말씀통장에 적립 (${cnt}개 절)`}</button>` : '';
 
 }
 
@@ -2267,7 +2284,7 @@ function readFormHtml(){
   return `<div class="rf-row"><select data-rf="b" aria-label="책"><optgroup label="구약">${books(OT_BOOKS)}</optgroup><optgroup label="신약">${books(NT_BOOKS)}</optgroup></select>
       <select data-rf="c" aria-label="장">${opt(1, CH_COUNT[b], c, chWord(b))}</select></div>
     <div class="rf-row verse"><select data-rf="a" aria-label="몇 절부터">${opt(1, v, rf.a, '절')}</select><span>부터</span><select data-rf="z" aria-label="몇 절까지">${opt(rf.a, v, rf.z, '절')}</select><span>까지</span></div>
-    <button class="bk-btn" data-readsave ${n ? '' : 'disabled'}>${n ? `${n}절 적립하기` : '이미 적립한 절입니다'}</button>`;
+    <button class="bk-btn" data-readsave ${n ? '' : 'disabled'}>${n ? `${n}개 절 적립하기` : '이미 적립한 절입니다'}</button>`;
 }
 function saveReadForm(){
   const { x, a, z } = rf, [b, c] = splitCh(x), n = addRead(x, a, z, nowStamp());
@@ -2452,7 +2469,7 @@ function buildBible(){
     if (!rf || !missing(rf.x, 1, vCount(rf.x)).length) setReadForm(guard < 1189 ? x : 'GEN.1');
     if (guard < 1189) next = `<div class="next"><p>${last ? '이어서 읽을 말씀' : '처음 읽을 말씀'}</p><h2>${b} ${n}${chWord(b)}${from > 1 ? ` <small>${from}절부터</small>` : ''}</h2><div class="bk-act">
       <a class="bk-btn plain" href="${BIBLE_BASE}${x}" target="_blank" rel="noopener">본문 열기</a>
-      <button class="bk-btn" data-ch="${x}">${vCount(x) - (got[x]||0)}절 읽었습니다</button></div><p class="bk-help">${last ? '읽었습니다를 누르면 다음 장이 여기에 나옵니다.' : '다른 책부터 읽으셨으면 아래에서 그 장을 누르세요. 다음 장이 여기에 나옵니다.'}</p></div>`;
+      <button class="bk-btn" data-ch="${x}">적립하기 (${vCount(x) - (got[x]||0)}개 절)</button></div><p class="bk-help">${last ? '다 읽고 적립하면 다음 장이 여기에 나옵니다.' : '다른 책부터 읽으셨으면 아래에서 그 장을 누르세요. 다음 장이 여기에 나옵니다.'}</p></div>`;
   }
   const side = bbSide === 'nt' ? NT_BOOKS : OT_BOOKS;
   $id('paneBible').innerHTML = `<section class="pb leaf" aria-label="말씀통장">
@@ -2801,13 +2818,20 @@ async function sendChurch(){
 function renderChurch(){
   const c = readJson('pchurch', null), box = $id('church');
   if (rankForm && document.activeElement && document.activeElement.id === 'rkName') return;
-  if (!CHURCH_URL || !c || c.y !== thisYear()) { box.innerHTML = ''; chShown = null; return; }
+  if (!CHURCH_URL || !c || c.y !== thisYear()) { chShown = null;
+    /* 처음 열 때는 자리를 먼저 잡아 두어, 합계가 온 뒤에 시계가 밀려 내려가지 않게 한다 */
+    box.innerHTML = CHURCH_URL && !chFail ? '<section class="ch wait" aria-label="우리 교회 기도통장"><div class="ch-a"><p>올해 우리 교회 합계</p><b>불러오는 중</b></div></section>' : ''; return; }
   const sh = readJson('pshare', null), on = !!(sh && sh.on), n = c.d === todayKey() ? c.today : 0, from = chShown === null ? c.sum : chShown;
-  box.innerHTML = `<section class="ch" aria-label="우리 교회 기도통장">
-    <div><p>우리 교회 ${c.y}년</p><b id="chSum">${fmtWon(from)}</b></div>
-    <div class="ch-r"><p>${n ? `오늘 <strong>${n}명</strong>이 기도했습니다` : '오늘 첫 기도를 기다립니다'}</p>${on ? `<button class="ch-on" data-church="off">${chFail && churchRows().length ? '연결되면 더해집니다' : '내 기도도 더하는 중'}</button>` : '<button class="ch-join" data-church="on">함께 채우기</button>'}</div>
+  const lamps = Array.from({ length: Math.max(1, Math.min(n, 12)) }, () => `<i${n ? '' : ' class="off"'}></i>`).join('');
+  const join = on ? `<button class="ch-on" data-church="off">${chFail && churchRows().length ? '연결되면 더해집니다' : '내 기도도 더하는 중'}</button>` : '<button class="ch-join" data-church="on">함께 채우기</button>';
+  const rk = CHURCH_RANK && readJson('prank', null), inRank = !!(rk && rk.on);
+  box.innerHTML = `<section class="ch" aria-label="우리 교회 기도통장">${ROSETTE}
+    <div class="ch-top"><div class="ch-a"><p>올해 우리 교회 합계</p><b id="chSum">${fmtWon(from)}</b></div>
+      <div class="ch-r"><span class="lamps" aria-hidden="true">${lamps}</span><p>${n ? `오늘 <strong>${n}명</strong>이 기도했습니다` : '오늘 첫 기도를 기다립니다'}</p></div></div>
     ${c.goal ? `<div class="ch-goal"><i style="--f:${Math.min(100, c.sum/c.goal*100).toFixed(1)}%"></i><span>목표 ${fmtWon(c.goal)}의 ${pct(c.sum, c.goal, 0)}</span></div>` : ''}
-  </section>${CHURCH_RANK ? rankHtml(c) : ''}`;
+    ${CHURCH_RANK ? rankHtml(c) : ''}
+    ${CHURCH_RANK && rankForm && !inRank ? '' : `<div class="ch-foot">${join}${CHURCH_RANK ? (inRank ? '<button class="ch-on" data-church="out">순위에서 빠지기</button>' : '<button class="ch-join" data-church="form">순위 참여하기</button>') : ''}</div>`}
+  </section>`;
   chShown = c.sum;
   if (c.sum > from && !(calmMotion && calmMotion.matches)) {
     const t0 = performance.now(), el = $id('chSum');
@@ -2815,14 +2839,15 @@ function renderChurch(){
   } else $id('chSum').textContent = fmtWon(c.sum);
 }
 function rankHtml(c){
-  const r = readJson('prank', null), on = !!(r && r.on), old = c.d.slice(0,7) !== todayKey().slice(0,7), top = old ? [] : c.top;
-  const inTop = on && top.some(t => t[3]);
-  return `<section class="rk" aria-label="이번 달 순위"><div class="rk-h"><h3>${new Date().getMonth()+1}월 기도 순위</h3>${on ? '<button class="ch-on" data-church="out">순위에서 빠지기</button>' : `<button class="ch-on" data-church="${rankForm ? 'noform' : 'form'}">${rankForm ? '취소' : '참여하기'}</button>`}</div>
+  const r = readJson('prank', null), on = !!(r && r.on), old = c.d.slice(0,7) !== todayKey().slice(0,7), top = old ? [] : c.top, best = top.length ? +top[0][2] || 1 : 1;
+  /* 줄 밑의 금빛 선은 1등에 견준 길이. 순위 밖이면 내 줄을 맨 밑에 나에게만 보여 준다 */
+  const row = (no, name, m, me, note) => `<li${me ? ' class="me"' : ''} style="--f:${Math.max(2, m/best*100).toFixed(1)}%"><i>${no}</i><span>${esc(String(name))}${note ? `<small>${note}</small>` : ''}</span><b>${fmtWon(m)}</b></li>`;
+  const mine = on && c.rank && !old && !top.some(t => t[3]);
+  return `<div class="rk"><h3>${new Date().getMonth()+1}월 순위${!old && c.n ? `<small>${c.n}명 참여</small>` : ''}${rankForm && !on ? '<button class="ch-on" data-church="noform">취소</button>' : ''}</h3>
     ${rankForm && !on ? `<form class="rk-f" data-rank><div><input id="rkName" maxlength="8" autocomplete="off" placeholder="별명 (여덟 자까지)" aria-label="순위에 나올 별명" value="${esc(r && r.name || '')}"><button class="ch-join">참여하기</button></div>
       <p>별명과 이번 달 기도 시간이 텐텐텐을 쓰는 모든 분에게 보입니다. 올해 기도하신 시간은 교회 합계에도 이름 없이 더해집니다.</p></form>` : ''}
-    ${top.length ? `<ol>${top.map(t => `<li${t[3] ? ' class="me"' : ''}><i>${t[0]}</i><span>${esc(String(t[1]))}</span><b>${fmtWon(+t[2] || 0)}</b></li>`).join('')}</ol>` : '<p class="rk-0">이번 달에는 아직 참여한 분이 없습니다.</p>'}
-    ${on && !inTop && c.rank && !old ? `<p class="rk-me">나는 ${c.n}명 가운데 <b>${c.rank}번째</b>, ${fmtWon(c.mine)}입니다. 나에게만 보입니다.</p>` : ''}
-  </section>`;
+    ${top.length || mine ? `<ol>${top.map(t => row(t[0], t[1], +t[2] || 0, t[3], t[3] ? '나' : '')).join('')}${mine ? row(c.rank, r.name, c.mine, 1, '나에게만 보입니다') : ''}</ol>` : '<p class="rk-0">이번 달에는 아직 참여한 분이 없습니다.</p>'}
+  </div>`;
 }
 async function rankJoin(name){
   name = cleanName(name); if (!name) { toast('별명을 한글, 영문, 숫자로 적어 주세요.'); return; }
