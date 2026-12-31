@@ -19,8 +19,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="묵상의 여정 — 한세교회">
 <meta property="og:description" content="아침, 낮, 저녁 묵상과 기도통장, 말씀통장">
-<meta property="og:image" content="https://eirene100.github.io/hansei-meditation/og-image.png">
-<meta property="og:url" content="https://eirene100.github.io/hansei-meditation/">
+<meta property="og:image" content="https://eirene100.github.io/hanseichurch/og-image.png">
+<meta property="og:url" content="https://eirene100.github.io/hanseichurch/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -852,7 +852,7 @@ body[data-session=midday] .dn-dots i:not(.done) { border-color: #B4BDC9; }
 .mon-tip { margin-bottom: 20px; }
 /* 거래 내역 */
 .led { width: calc(100% + 40px); margin: 0 -20px; } .led th { padding: 11px 6px; font-weight: 500; color: var(--pen-2); border-bottom-color: var(--rule); } .led th:nth-child(n+3) { text-align: right; } .led th:last-child, .led td:last-child { padding-right: 18px; } .led th:first-child, .led td:first-child { padding-left: 14px; }
-.led td { padding: 13px 6px; } .led th + th, .led td + td { border-left-color: color-mix(in srgb, var(--rule) 60%, transparent); }
+.led td { padding: 13px 6px; } .led th + th, .led td + td { border-left-color: var(--rule); }
 .pb-tip { margin-top: 16px; }
 
 /* 책과 장 */
@@ -891,17 +891,17 @@ body[data-session=midday] .dn-dots i:not(.done) { border-color: #B4BDC9; }
 /* 두 통장의 빛깔: 같은 상아색 종이. 기도는 시계의 밤빛, 말씀은 솔잎빛 표지. 접힌 자리와 머리띠 밑선은 앱의 금빛 */
 .pb { --paper: #F0E9DB; --pen: #26234A; --pen-2: #655F72; --band: #2B2854; --band-2: #B5ADC2; --rule: #DBD1BD; --brass: #B2924A; box-shadow: 0 34px 60px -34px #000; }
 .pb.leaf { --paper: #F0E9DB; --pen: #1D3A30; --pen-2: #5D6759; --band: #24473B; --band-2: #A7B79F; --rule: #D9D2BC; --faint: #DBD5C1; }
-.pb-band { color: #F6EFE2; box-shadow: inset 0 -1.5px 0 #C9A650; background: linear-gradient(180deg, color-mix(in srgb, var(--band) 88%, #fff), var(--band)); } .pb-band > b { color: #F0D79A; font-weight: 700; }
+.pb-band { color: #F6EFE2; box-shadow: inset 0 -1.5px 0 #C9A650; background: var(--band); } .pb-band > b { color: #F0D79A; font-weight: 700; }
 .pb-band input { color: #F6EFE2; border-bottom-color: rgba(240,215,154,.5); } .pb-band input::placeholder { color: rgba(246,239,226,.66); }
 .pb-ros path { stroke: var(--brass, #B2924A); } .pb-top > .pb-ros { opacity: .6; } .ring .pb-ros { opacity: .55; }
 .pb-fold { height: 11px; background: linear-gradient(180deg, #B4965180 0, #D9C389 16%, #E8D8A8 42%, #A48645 49%, #CDB377 55%, #DDC88F 74%, #BFA25D 100%), #C9AD69; box-shadow: 0 -7px 9px -7px rgba(60,46,20,.3), 0 8px 10px -7px rgba(60,46,20,.34); }
-.led tr[data-delpray]:active, .led tr[data-delread]:active { background: color-mix(in srgb, var(--pen) 9%, transparent); }
+.led tr[data-delpray]:active, .led tr[data-delread]:active { background: rgba(38,35,74,.09); }
 @media (max-width: 359px){ .ch { padding: 16px 14px 4px; } .ch-a b { font-size: 1.6rem; } .ch-top { gap: 0 8px; } .views button.on::after { left: 6%; right: 6%; } .pb-page, .pb-top { padding-left: 16px; padding-right: 16px; } .pb-band { padding: 13px 16px; } .led { width: calc(100% + 32px); margin: 0 -16px; font-size: .82rem; } .led th:last-child, .led td:last-child { padding-right: 12px; } .led th:first-child, .led td:first-child { padding-left: 10px; } }
 
 /* ════ 통장 개설: 두 권을 겹쳐 놓고, 표지에 이름을 적고, 열면 첫 줄에 교회 도장이 찍힌다 ════ */
 .op { --paper: #F0E9DB; --pen: #26234A; --pen-2: #655F72; --navy: #2B2854; --pine: #24473B; --foil: #F0D79A; padding-top: 4px; }
 .op-stage { position: relative; height: 272px; perspective: 1100px; perspective-origin: 50% 0; margin: 0 2px; }
-.op-back, .op-cover { background: linear-gradient(176deg, color-mix(in srgb, var(--c) 84%, #fff), var(--c) 42%, color-mix(in srgb, var(--c) 88%, #000)); color: #F6EFE2; border-radius: 13px; }
+.op-back, .op-cover { background: var(--c); color: #F6EFE2; border-radius: 13px; }
 .op-back { --c: var(--pine); position: absolute; inset: 0 12px auto; height: 120px; display: flex; justify-content: space-between; padding: 11px 18px; font-family: var(--display); font-weight: 700; color: var(--foil); box-shadow: 0 18px 40px -26px #000; }
 .op-back b { font-size: 1.08rem; } .op-back span { font-size: 1.02rem; opacity: .8; }
 .op-cover { --c: var(--navy); position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 0; padding: 20px 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 7px 9px -7px rgba(0,0,0,.55); }
@@ -937,6 +937,13 @@ body[data-session=midday] .dn-dots i:not(.done) { border-color: #B4BDC9; }
 @media (max-width: 359px){ .op-cover { padding: 16px 16px; } .op-cover label { left: 16px; } .op-cover h2 { font-size: 1.9rem; margin-top: 24px; } .op-cover .pb-ros { right: -84px; } .op-cover em { right: 64px; font-size: 1.16rem; } }
 /* 기도를 마친 뒤 저녁 묵상으로 */
 #viewPray .dial-back { width: 100%; max-width: 292px; margin: 0 auto; border-color: var(--gold); background: var(--gold); color: var(--bg); }
+
+/* 색 섞기를 모르는 오래된 휴대폰(iOS 16.2 이전)에서는 위의 한 가지 색으로, 나머지는 결이 있는 색으로 */
+@supports (color: color-mix(in srgb, red, blue)) {
+  .led th + th, .led td + td { border-left-color: color-mix(in srgb, var(--rule) 60%, transparent); }
+  .pb-band { background: linear-gradient(180deg, color-mix(in srgb, var(--band) 88%, #fff), var(--band)); }
+  .op-back, .op-cover { background: linear-gradient(176deg, color-mix(in srgb, var(--c) 84%, #fff), var(--c) 42%, color-mix(in srgb, var(--c) 88%, #000)); }
+}
 
 *:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce){
@@ -1273,7 +1280,7 @@ body[data-session=midday] .dn-dots i:not(.done) { border-color: #B4BDC9; }
           맨 위에서 <b>기도통장</b>과 <b>말씀통장</b>을 누르면 열립니다. 일 년 내내, 주일에도 쓸 수 있습니다. 새해에 처음 누르면 새 통장을 개설합니다. 지난해 통장은 통장 안에서 <b>‹</b>를 누르면 그대로 있습니다.<br><br>
           <b>기도통장</b> — 기도를 시작할 때 <b>시계</b>를 누르고, 마칠 때 다시 누르세요. 기도한 시간이 <b>1분에 1만원</b>으로 적립됩니다. 시계 밑에 기도 제목을 적어 두면 날마다 나옵니다. 제목 옆의 <b>응답 적기</b>를 누르면 응답된 날과 하나님이 하신 일을 적고, 그 제목은 <b>응답</b>으로 옮겨집니다.<br><br>
           <b>말씀통장</b> — 읽은 말씀을 <b>절 수</b>로 셉니다. 묵상의 여정 낮 화면에서 오늘 본문을 바로 적거나, 통장에서 읽은 장을 누르세요. 같은 절은 한 해에 한 번만 셉니다. 잘못 눌렀으면 한 번 더 누르세요.<br><br>
-          <span data-church-note hidden><b>함께 채우기</b> — 기도통장 맨 위에서 켜면 올해 기도한 날짜와 시간이 이름 없이 교회 합계에 더해집니다. 누가 얼마나 기도했는지는 목사님도 알 수 없습니다. 다시 누르면 언제든 그만둘 수 있습니다.<br><br></span>
+          <span data-church-note hidden><b>함께 채우기</b> — 기도통장 맨 위에서 켜면 올해 기도한 날짜와 시간이 이름 없이 교회 합계에 더해집니다. 누가 얼마나 기도했는지는 목사님도 알 수 없습니다. 다시 누르면 언제든 그만둘 수 있습니다.<br><br></span><span data-rank-note hidden><b>이번 달 순위</b>에는 원하는 분만 별명으로 참여합니다. 참여하면 별명과 이번 달 기도 시간이 텐텐텐을 쓰는 모든 분에게 보입니다. 달마다 새로 시작하고, 언제든 빠질 수 있습니다.<br><br></span>
           두 통장의 기록도 이 기기에만 저장됩니다. 한 달에 한 번 백업해 두세요.
         </div>
       </div>
@@ -2897,13 +2904,13 @@ document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && read
 const CHURCH_URL = 'https://script.google.com/macros/s/AKfycbzavEtCvNSsUoJV_EewAfWZ7FGHCmjOZrJnNw0-XH092QmMpCGO4TW2PhawEgqyPMc0/exec';
 /* CHURCH_RANK  true면 이번 달 순위도 보인다(테스트 2). 원하는 사람만 별명으로 참여한다
    prank = { on, id, name, sent:'달|별명|분' } */
-const CHURCH_RANK = false;
+const CHURCH_RANK = true;
 let rankForm = false;
 const cleanName = t => String(t).replace(/[^0-9A-Za-z가-힣 ]/g, '').replace(/ +/g, ' ').trim().slice(0, 8);
 function monthMin(){ return keysWith('ptime_' + todayKey().slice(0,7)).reduce((a,k)=> a + minutesOn(k.slice(6)), 0); }
 /* 순위에 보낼 내 줄. 지난번에 보낸 것과 같으면 없다 */
 function rankRow(){
-  const r = CHURCH_RANK && readJson('prank', null); if (!r) return null;
+  const r = readJson('prank', null); if (!r) return null;   // 순위 화면이 아닌 쪽에서 기도해도 순위에 반영한다
   if (!r.on) return r.sent ? { id:r.id, out:1 } : null;
   const me = { id:r.id, name:r.name, m:monthMin() }, tag = todayKey().slice(0,7) + '|' + me.name + '|' + me.m;
   return r.sent === tag ? null : Object.assign(me, { tag });
@@ -2919,7 +2926,7 @@ function churchRows(){
 function syncChurch(){ if (!CHURCH_URL) return; clearTimeout(chWait); chWait = setTimeout(sendChurch, 500); }
 async function sendChurch(){
   if (chBusy) { syncChurch(); return; }
-  const rows = churchRows(), day = todayKey(), me = rankRow(), rk = CHURCH_RANK && readJson('prank', null), post = rows.length || me;
+  const rows = churchRows(), day = todayKey(), me = rankRow(), rk = readJson('prank', null), post = rows.length || me;
   if (!post && Date.now() - chAt < 60000) return;
   chBusy = true;
   /* 번호를 먼저 적어 둔다. 답을 못 받아 다시 보내도 같은 번호라 두 번 더해지지 않는다 */
@@ -2952,13 +2959,13 @@ function renderChurch(){
   const sh = readJson('pshare', null), on = !!(sh && sh.on), n = c.d === todayKey() ? c.today : 0, from = chShown === null ? c.sum : chShown;
   const lamps = Array.from({ length: Math.max(1, Math.min(n, 12)) }, () => `<i${n ? '' : ' class="off"'}></i>`).join('');
   const join = on ? `<button class="ch-on" data-church="off">${chFail && churchRows().length ? '연결되면 더해집니다' : '내 기도도 더하는 중'}</button>` : '<button class="ch-join" data-church="on">함께 채우기</button>';
-  const rk = CHURCH_RANK && readJson('prank', null), inRank = !!(rk && rk.on);
+  const rk = readJson('prank', null), inRank = !!(rk && rk.on);
   box.innerHTML = `<section class="ch" aria-label="우리 교회 기도통장">${ROSETTE}
     <div class="ch-top"><div class="ch-a"><p>올해 우리 교회 합계</p><b id="chSum">${fmtWon(from)}</b></div>
       <div class="ch-r"><span class="lamps" aria-hidden="true">${lamps}</span><p>${n ? `오늘 <strong>${n}명</strong>이 기도했습니다` : '오늘 첫 기도를 기다립니다'}</p></div></div>
     ${c.goal ? `<div class="ch-goal"><i style="--f:${Math.min(100, c.sum/c.goal*100).toFixed(1)}%"></i><span>목표 ${fmtWon(c.goal)}의 ${pct(c.sum, c.goal, 0)}</span></div>` : ''}
     ${CHURCH_RANK ? rankHtml(c) : ''}
-    ${CHURCH_RANK && rankForm && !inRank ? '' : `<div class="ch-foot">${join}${CHURCH_RANK ? (inRank ? '<button class="ch-on" data-church="out">순위에서 빠지기</button>' : '<button class="ch-join" data-church="form">순위 참여하기</button>') : ''}</div>`}
+    ${CHURCH_RANK && rankForm && !inRank ? '' : `<div class="ch-foot">${join}${inRank ? '<button class="ch-on" data-church="out">순위에서 빠지기</button>' : CHURCH_RANK ? '<button class="ch-join" data-church="form">순위 참여하기</button>' : ''}</div>`}
   </section>`;
   chShown = c.sum;
   if (c.sum > from && !(calmMotion && calmMotion.matches)) {
@@ -2994,7 +3001,7 @@ async function toggleChurch(a){
   }
   const sh = readJson('pshare', null) || { d:{} };
   if (a === 'on') {
-    if (!await askConfirm('함께 채우시겠습니까?', '올해 기도하신 날짜와 시간만 이름 없이 교회 합계에 더해집니다. 누가 얼마나 기도했는지는 목사님도 알 수 없습니다. 기도 제목과 묵상 글은 보내지 않습니다.', '함께 채우기')) return;
+    if (!await askConfirm('함께 채우시겠습니까?', '올해 기도하신 날짜와 시간만 이름 없이 교회 합계에 더해집니다. 누가 얼마나 기도했는지는 목사님도 알 수 없습니다. 기도 제목과 묵상 글은 보내지 않습니다.' + (CHURCH_RANK ? ' 순위에는 따로 참여하신 분만 별명으로 나옵니다.' : ''), '함께 채우기')) return;
     sh.on = true; sh.from = sh.from && sh.from < thisYear() + '-01-01' ? sh.from : thisYear() + '-01-01';
   } else {
     if (!await askConfirm('함께 채우기를 그만둘까요?', '지금까지 더한 기도는 교회 합계에 남고, 앞으로 하시는 기도는 더하지 않습니다.', '그만두기')) return;
@@ -3004,7 +3011,7 @@ async function toggleChurch(a){
   renderChurch(); syncChurch();
 }
 window.addEventListener('online', syncChurch);
-if (CHURCH_URL) { document.querySelectorAll('[data-church-note]').forEach(e => e.hidden = false); setTimeout(()=>{ if (churchRows().length || rankRow()) syncChurch(); }, 3000); }
+if (CHURCH_URL) { if (CHURCH_RANK) document.querySelectorAll('[data-rank-note]').forEach(e => e.hidden = false); document.querySelectorAll('[data-church-note]').forEach(e => e.hidden = false); setTimeout(()=>{ if (churchRows().length || rankRow()) syncChurch(); }, 3000); }
 
 /* ── 여정 시트 ── */
 const sheet = document.getElementById('sheet');
